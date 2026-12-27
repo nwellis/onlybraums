@@ -8,6 +8,10 @@ interface Props {
 }
 
 const { title } = Astro.props;
+
+// Drop the trailing slash, so /careers/ and /careers have the same canonical link.
+const path = Astro.url.pathname.replace(/(.)\/$/, "$1");
+const canonical = new URL(path, "https://www.onlybraums.com").href;
 ---
 
 <!doctype html>
@@ -17,6 +21,7 @@ const { title } = Astro.props;
 		<meta name="og:image" content="https://www.onlybraums.com/assets/only-braums-logo.webp" />
 		<meta name="description" content="Find the braum you're looking for ;)" />
 		<meta name="viewport" content="width=device-width" />
+		<link rel="canonical" href={canonical} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
