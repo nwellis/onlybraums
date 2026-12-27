@@ -7,24 +7,21 @@ module.exports = {
     extend: {
       fontFamily: {
         header: ["Pacifico", ...defaultTheme.fontFamily.sans],
-        body: ["Lato", ...defaultTheme.fontFamily.sans],
+        body: ["Figtree Variable", ...defaultTheme.fontFamily.sans],
       },
       container: {
         center: true,
       },
-      gridTemplateRows: {
-        "header-footer": "auto 1fr auto",
-      },
       colors: {
-        background: "#EDE1DA",
-        black: {
-          DEFAULT: "#1F1F1E",
-          nearly: "#383736",
+        ink: "#3b1636",
+        // For actions and titles.
+        magenta: "#B441A8",
+        plum: {
+          DEFAULT: "#43163d",
+          deep: "#2e0e2a",
         },
-        accent: {
-          DEFAULT: "#B441A8",
-          light: "#EBCBF4",
-        },
+        cream: "#fff8f1",
+        pink: "#f4d3ea",
       },
     },
   },

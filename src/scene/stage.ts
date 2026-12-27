@@ -19,7 +19,7 @@ import { KEY_LIGHT, RIM_LIGHT } from "./shading";
 // Hero.astro keeps the hero wide enough for the mustache.
 export interface Layout {
   cameraZ: number;
-  /** Moves the view down, to make room for the button. */
+  /** Moves the view down. Below 0 the scene goes down, to make room for the title. */
   drop: number;
   /** The width of the background glow, for a height of 1. */
   glow: number;
@@ -27,9 +27,9 @@ export interface Layout {
 }
 
 export const WIDE: Layout = {
-  cameraZ: 13.4,
-  drop: 0.32,
-  glow: 2.13,
+  cameraZ: 16.2,
+  drop: -0.28,
+  glow: 1.53,
   places: [
     { x: -2.75, z: 0.2, scale: 0.84 },
     { x: -1.4, z: 1.7, scale: 0.6 },
@@ -40,9 +40,9 @@ export const WIDE: Layout = {
 };
 
 export const PHONE: Layout = {
-  cameraZ: 16,
-  drop: 0,
-  glow: 1,
+  cameraZ: 18,
+  drop: -0.4,
+  glow: 0.7,
   places: [
     { x: -1.95, z: 0.2, scale: 0.88 },
     { x: 0, z: 1.2, scale: 0.8 },
@@ -56,10 +56,10 @@ function createBackground() {
   canvas.width = 1024;
   canvas.height = 512;
   const context = canvas.getContext("2d")!;
-  const glow = context.createRadialGradient(512, 215, 0, 512, 215, 370);
-  glow.addColorStop(0, "#fbf3ee");
-  glow.addColorStop(0.5, "#ede1da");
-  glow.addColorStop(1, "#e0bdd9");
+  const glow = context.createRadialGradient(512, 282, 0, 512, 282, 384);
+  glow.addColorStop(0, "#fff3fa");
+  glow.addColorStop(0.6, "#f4d3ea");
+  glow.addColorStop(1, "#e6b3db");
   context.fillStyle = glow;
   context.fillRect(0, 0, 1024, 512);
   const texture = new CanvasTexture(canvas);

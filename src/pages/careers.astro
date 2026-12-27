@@ -1,51 +1,46 @@
 ---
 import { getCollection } from 'astro:content';
-import Footer from '../components/Footer.astro';
 import Layout from '../layouts/Layout.astro';
 
 const jobs = await getCollection("job")
 ---
 
 <Layout title="Only Braums">
-	<div class="h-full grid grid-rows-header-footer">
-		<header data-animate-in class:list={[
-			"animate-in-start duration-700 transition",
-			"container px-4 py-4 flex flex-col gap-4",
-		]}>
-			<h1 class="font-header text-black-nearly text-4xl ">
-				<a href="/" class="hover:animate-pulse">Only Braums</a>{" "}<span class="text-accent">Careers</span>
-			</h1>
-			<h2 class="text-black-nearly text-2xl">
-				Looking to bring you passion into something that matters in this world? Look no further, help us bring the wonders of braum to everyone.
-			</h2>
-		</header>
+	<header data-animate-in class:list={[
+		"animate-in-start duration-700 transition",
+		"container max-w-6xl px-4 sm:px-6 py-4 flex flex-col gap-4",
+	]}>
+		<h1 class="font-header text-4xl">
+			<a href="/" class="hover:animate-pulse">Only Braums</a>{" "}<span class="text-magenta">Careers</span>
+		</h1>
+		<h2 class="text-2xl">
+			Looking to bring you passion into something that matters in this world? Look no further, help us bring the wonders of braum to everyone.
+		</h2>
+	</header>
 
-		<main class="container max-w-3xl flex flex-col items-center text-black px-4 py-8">
-			{jobs.map((job, i) => (
-				<div
-					data-animate-in
-					class:list={[
-						"animate-in-start duration-700 transition",
-						"w-full flex gap-4 py-6",
-						"flex-col md:flex-row",
-					]}
-				>
-					<div class:list={[
-						"flex-1 flex flex-col gap-4",
+	<main class="container max-w-3xl flex flex-col items-center px-4 py-8">
+		{jobs.map((job, i) => (
+			<div
+				data-animate-in
+				class:list={[
+					"animate-in-start duration-700 transition",
+					"w-full flex gap-4 py-6",
+					"flex-col md:flex-row",
+				]}
+			>
+				<div class:list={[
+					"flex-1 flex flex-col gap-4",
+				]}>
+					<h3 class:list={[
+						"font-header text-3xl",
+					]}>{job.data.title}</h3>
+					<p class:list={[
+						"text-xl",
 					]}>
-						<h3 class:list={[
-							"font-header text-black-nearly text-3xl",
-						]}>{job.data.title}</h3>
-						<p class:list={[
-							"text-xl",
-						]}>
-							{job.data.description}
-						</p>
-					</div>
+						{job.data.description}
+					</p>
 				</div>
-			))}
-		</main>
-
-		<Footer />
-	</div>
+			</div>
+		))}
+	</main>
 </Layout>

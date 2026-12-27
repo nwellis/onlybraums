@@ -1,5 +1,5 @@
 .braum-card {
-  --shine: #ebcbf4;
+  --shine: theme("colors.pink");
   height: 100%;
   perspective: 1100px;
 }
@@ -58,8 +58,8 @@ html:not(.js) .braum-card-back-name {
     linear-gradient(145deg, rgb(255 255 255 / 0.65), transparent 35% 65%, rgb(255 255 255 / 0.5)),
     var(--shine);
   box-shadow:
-    inset 0 0 0 1px rgb(56 55 54 / 0.35),
-    0 10px 24px -10px rgb(56 55 54 / 0.55);
+    inset 0 0 0 1px theme("colors.ink / 35%"),
+    0 10px 24px -10px theme("colors.ink / 55%");
 }
 
 .braum-card-picture {
@@ -107,8 +107,7 @@ html:not(.js) .braum-card-back-name {
   gap: 0.75rem;
   padding: 1rem;
   border-radius: 0 0 13px 13px;
-  color: #383736;
-  background: #fbf6f3;
+  background: #fffdfa;
 }
 
 .braum-card-back .braum-card-panel {
@@ -116,12 +115,6 @@ html:not(.js) .braum-card-back-name {
   align-items: stretch;
   border-radius: 13px;
   text-align: center;
-}
-
-.braum-card-mustache {
-  width: 7rem;
-  margin: 0.5rem auto 0;
-  fill: #383736;
 }
 
 .braum-card-stats {
@@ -151,34 +144,19 @@ html:not(.js) .braum-card-back-name {
   height: 0.75rem;
   overflow: hidden;
   border-radius: 999px;
-  background: #ebcbf4;
+  background: theme("colors.pink");
 }
 
 .braum-card-bar span {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: #b441a8;
+  background: theme("colors.magenta");
 }
 
 .braum-card-button {
   align-self: stretch;
   margin-top: auto;
-  padding: 0.625rem 1rem;
-  border-radius: 999px;
-  font-weight: 700;
-  color: #fff;
-  background: #b441a8;
-  transition: background-color 0.2s;
-}
-
-.braum-card-button:hover {
-  background: #8f2f85;
-}
-
-.braum-card-button:focus-visible {
-  outline: 3px solid #383736;
-  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

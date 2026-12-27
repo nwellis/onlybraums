@@ -1,0 +1,13 @@
+---
+import Mustache from "./Mustache.astro";
+---
+
+<nav aria-label="Main" class="relative z-10">
+	<div class="container flex h-16 max-w-6xl items-center gap-3 px-4 font-semibold sm:gap-7 sm:px-6 md:h-20">
+		<a href="/" class="mr-auto flex items-center gap-2.5 whitespace-nowrap font-header text-xl font-normal text-magenta sm:text-[26px]">
+			<Mustache class="w-8 text-ink sm:w-[38px]" />Only Braums
+		</a>
+		<a href="/#braums" class="py-2.5 hover:underline">Braums</a>
+		<a href="/careers" class="py-2.5 hover:underline">Careers</a>
+	</div>
+</nav>

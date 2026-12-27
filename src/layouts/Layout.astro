@@ -1,10 +1,14 @@
 ---
 import "../styles/global.css";
-import '@fontsource/pacifico'
+import "@fontsource/pacifico/latin.css";
+import "@fontsource-variable/figtree";
+import figtree from "@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url";
+import pacifico from "@fontsource/pacifico/files/pacifico-latin-400-normal.woff2?url";
+import Footer from "../components/Footer.astro";
+import Nav from "../components/Nav.astro";
 
 interface Props {
 	title: string;
-	class: string;
 }
 
 const { title } = Astro.props;
@@ -15,13 +19,16 @@ const canonical = new URL(path, "https://www.onlybraums.com").href;
 ---
 
 <!doctype html>
-<html lang="en" class="h-full bg-background">
+<html lang="en">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="og:image" content="https://www.onlybraums.com/assets/only-braums-logo.webp" />
 		<meta name="description" content="Find the braum you're looking for ;)" />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="canonical" href={canonical} />
+		{[figtree, pacifico].map((font) => (
+			<link rel="preload" as="font" type="font/woff2" href={font} crossorigin />
+		))}
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
@@ -33,8 +40,12 @@ const canonical = new URL(path, "https://www.onlybraums.com").href;
 			}, true);
 		</script>
 	</head>
-	<body class="h-full">
-		<slot />
+	<body class="flex min-h-screen flex-col font-body text-ink">
+		<Nav />
+		<div class="flex-1">
+			<slot />
+		</div>
+		<Footer />
 		<script>
 			import "../scripts/fade-in";
 		</script>
