@@ -2,14 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer utilities {
-  .animate-in-start {
-    @apply motion-safe:opacity-0 motion-safe:blur-sm motion-safe:-translate-x-4;
-  }
+/* Without scripts, everything stays visible. */
+.js .animate-in-start {
+  @apply motion-safe:opacity-0 motion-safe:blur-sm motion-safe:-translate-x-4;
+}
 
-  .animate-in-end {
-    @apply motion-safe:opacity-100 motion-safe:blur-none motion-safe:translate-x-0;
-  }
+.js .animate-in-end {
+  @apply motion-safe:opacity-100 motion-safe:blur-none motion-safe:translate-x-0;
 }
 
 body::-webkit-scrollbar {

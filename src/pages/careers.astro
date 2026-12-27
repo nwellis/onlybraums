@@ -1,27 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
+import Footer from '../components/Footer.astro';
 import Layout from '../layouts/Layout.astro';
 
 const jobs = await getCollection("job")
 ---
-
-<script>
-  const observer = new IntersectionObserver((entries) =>
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("animate-in-end");
-        entry.target.classList.remove("animate-in-start");
-      } else {
-        entry.target.classList.add("animate-in-start");
-        entry.target.classList.remove("animate-in-end");
-      }
-    })
-  );
-
-  document
-    .querySelectorAll("[data-animate-in]")
-    .forEach((element) => observer.observe(element));
-</script>
 
 <Layout title="Only Braums">
 	<div class="h-full grid grid-rows-header-footer">
@@ -63,14 +46,6 @@ const jobs = await getCollection("job")
 			))}
 		</main>
 
-		<footer class="bg-black-nearly text-background">
-			<div class="container px-4 py-8 flex flex-row">
-				<h2 class="flex-1 font-header text-3xl"></h2>
-				<div class="flex flex-col gap-1">
-					<a class="text-accent-light text-2xl underline" href="/">Home</a>
-					<a class="text-accent-light text-2xl underline" href="/careers">Careers</a>
-				</div>
-			</div>
-		</footer>
+		<Footer />
 	</div>
 </Layout>

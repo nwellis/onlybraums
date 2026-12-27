@@ -1,0 +1,190 @@
+.braum-card {
+  --shine: #ebcbf4;
+  height: 100%;
+  perspective: 1100px;
+}
+
+.braum-card-tilt,
+.braum-card-turn {
+  display: grid;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.braum-card-tilt {
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.5s ease-out;
+}
+
+.is-tilted .braum-card-tilt {
+  transition-duration: 0.12s;
+}
+
+.braum-card-turn {
+  transition: transform 0.6s cubic-bezier(0.4, 0.1, 0.2, 1);
+}
+
+.is-flipped .braum-card-turn {
+  transform: rotateY(180deg);
+}
+
+/* Without scripts, the stats stay below the front. With scripts, both sides
+   share one grid cell, so the card has the height of the taller side. */
+.js .braum-card-side {
+  grid-area: 1 / 1;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.js .braum-card-back {
+  transform: rotateY(180deg);
+}
+
+html:not(.js) .braum-card-button,
+html:not(.js) .braum-card-back-name {
+  display: none;
+}
+
+/* The colored frame. */
+.braum-card-side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  padding: 8px;
+  border-radius: 20px;
+  background:
+    linear-gradient(145deg, rgb(255 255 255 / 0.65), transparent 35% 65%, rgb(255 255 255 / 0.5)),
+    var(--shine);
+  box-shadow:
+    inset 0 0 0 1px rgb(56 55 54 / 0.35),
+    0 10px 24px -10px rgb(56 55 54 / 0.55);
+}
+
+.braum-card-picture {
+  position: relative;
+  overflow: hidden;
+  border-radius: 13px 13px 0 0;
+}
+
+.braum-card-picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.braum-card-shine {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background:
+    radial-gradient(circle at var(--shine-x, 50%) var(--shine-y, 50%), rgb(255 255 255 / 0.45), transparent 45%),
+    linear-gradient(
+      115deg,
+      transparent 30%,
+      var(--shine) 44%,
+      rgb(255 255 255 / 0.8) 50%,
+      var(--shine) 56%,
+      transparent 70%
+    );
+  background-size: 100% 100%, 250% 250%;
+  background-position: 0 0, var(--shine-x, 50%) var(--shine-y, 50%);
+  mix-blend-mode: hard-light;
+  transition: opacity 0.4s;
+}
+
+.is-tilted .braum-card-shine {
+  opacity: 0.55;
+}
+
+.braum-card-panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: 0 0 13px 13px;
+  color: #383736;
+  background: #fbf6f3;
+}
+
+.braum-card-back .braum-card-panel {
+  gap: 1.25rem;
+  align-items: stretch;
+  border-radius: 13px;
+  text-align: center;
+}
+
+.braum-card-mustache {
+  width: 7rem;
+  margin: 0.5rem auto 0;
+  fill: #383736;
+}
+
+.braum-card-stats {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 1rem;
+  text-align: start;
+}
+
+.braum-card-stats > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.375rem 1rem;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.braum-card-stats dd {
+  font-weight: 700;
+}
+
+.braum-card-bar {
+  flex-basis: 100%;
+  height: 0.75rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #ebcbf4;
+}
+
+.braum-card-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #b441a8;
+}
+
+.braum-card-button {
+  align-self: stretch;
+  margin-top: auto;
+  padding: 0.625rem 1rem;
+  border-radius: 999px;
+  font-weight: 700;
+  color: #fff;
+  background: #b441a8;
+  transition: background-color 0.2s;
+}
+
+.braum-card-button:hover {
+  background: #8f2f85;
+}
+
+.braum-card-button:focus-visible {
+  outline: 3px solid #383736;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .braum-card-tilt,
+  .braum-card-turn,
+  .braum-card-shine {
+    transition: none;
+  }
+}

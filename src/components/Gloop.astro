@@ -1,0 +1,105 @@
+---
+// Green slime on the top edge of a card. Each drip grows and shrinks slowly.
+const drips = [
+	{ x: 26, width: 24, length: 96, seconds: 9 },
+	{ x: 70, width: 15, length: 58, seconds: 7 },
+	{ x: 122, width: 20, length: 74, seconds: 11 },
+	{ x: 236, width: 16, length: 56, seconds: 8 },
+	{ x: 284, width: 26, length: 112, seconds: 12 },
+	{ x: 334, width: 18, length: 78, seconds: 10 },
+];
+
+const dripPath = (x: number, width: number, length: number) => {
+	const r = width / 2;
+	return [
+		`M${x - r * 2.6} 8`,
+		`Q${x - r} 14 ${x - r * 0.8} ${length / 2}`,
+		`L${x - r} ${length - r}`,
+		`A${r} ${r} 0 0 0 ${x + r} ${length - r}`,
+		`L${x + r * 0.8} ${length / 2}`,
+		`Q${x + r} 14 ${x + r * 2.6} 8Z`,
+	].join("");
+};
+---
+
+<svg class="gloop" viewBox="0 0 360 120" aria-hidden="true">
+	<path class="drop" d="M284 84c5 9 8 13 8 18a8 8 0 0 1-16 0c0-5 3-9 8-18Z"></path>
+	<path class="drop late" d="M122 48c4 7 6 10 6 14a6 6 0 0 1-12 0c0-4 2-7 6-14Z"></path>
+	{drips.map(({ x, width, length, seconds }) => (
+		<g class="drip" style={`animation-duration: ${seconds}s; animation-delay: -${seconds * 0.7}s`}>
+			<path d={dripPath(x, width, length)} />
+			<path class="glint" d={`M${x - width * 0.2} ${length * 0.55}V${length - width * 0.6}`} />
+		</g>
+	))}
+	<path d="M0 0H360V22C346 30 338 20 322 22 304 24 300 34 282 30 262 26 254 18 236 22 214 27 202 16 180 18 158 20 146 30 122 26 104 23 92 18 72 22 52 26 44 34 24 30 12 28 6 24 0 26Z"></path>
+	<path class="glint" d="M14 11C60 6 90 12 140 9M168 8C200 6 214 11 240 9"></path>
+</svg>
+
+<style>
+	.gloop {
+		position: absolute;
+		inset: 0 0 auto;
+		width: 100%;
+		overflow: visible;
+		pointer-events: none;
+		fill: #4fbf3a;
+	}
+
+	.glint {
+		fill: none;
+		stroke: #c9f7a8;
+		stroke-width: 4;
+		stroke-linecap: round;
+	}
+
+	.drip,
+	.drop {
+		transform-box: fill-box;
+		transform-origin: 50% 0;
+		animation: drip 9s ease-in-out infinite alternate paused;
+	}
+
+	.drop {
+		animation: drop 9s ease-in infinite paused;
+		opacity: 0;
+	}
+
+	.late {
+		animation-duration: 13s;
+		animation-delay: -5s;
+	}
+
+	:global(.is-on-screen) .drip,
+	:global(.is-on-screen) .drop {
+		animation-play-state: running;
+	}
+
+	@keyframes drip {
+		from {
+			transform: scaleY(0.6);
+		}
+	}
+
+	@keyframes drop {
+		0%,
+		55% {
+			transform: none;
+			opacity: 0;
+		}
+		60%,
+		95% {
+			opacity: 1;
+		}
+		100% {
+			transform: translateY(420px);
+			opacity: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.drip,
+		.drop {
+			animation: none;
+		}
+	}
+</style>
