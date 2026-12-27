@@ -1,11 +1,54 @@
-<header
-	data-animate-in
-	class="animate-in-start duration-700 transition container px-4 py-4 flex flex-col gap-4"
->
-	<h1 class="font-header text-accent text-4xl">
-		Only Braums {"<3"}
-	</h1>
-	<h2 class="font-header text-black-nearly text-2xl">
-		Find your next adventure… your next Braum
-	</h2>
+---
+// The still pictures come from the real scene: npm run scene-pictures.
+// src/scene/stage.ts has the layout for each side of this breakpoint.
+const WIDE = "(min-width: 768px)";
+---
+
+<header data-hero data-wide={WIDE} class="hero relative overflow-hidden text-center">
+	<picture>
+		<source media={WIDE} srcset="/assets/scene/scene-wide.webp" width="3840" height="990" />
+		<img
+			src="/assets/scene/scene-phone.webp"
+			width="1536"
+			height="1040"
+			alt="Fluffy white poros with small mustaches stand under one very large mustache."
+			fetchpriority="high"
+			class="absolute inset-0 h-full w-full object-cover"
+		/>
+	</picture>
+	<div class="relative px-4 pt-6">
+		<h1 class="font-header text-accent text-4xl md:text-6xl">
+			Only Braums {"<3"}
+		</h1>
+		<h2 class="font-header text-black-nearly mt-2 text-base md:mt-4 md:text-2xl">
+			Find your next adventure… your next Braum
+		</h2>
+	</div>
+	<button
+		type="button"
+		data-pet
+		hidden
+		class="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-accent px-6 py-2.5 font-header text-white shadow-md transition-colors hover:bg-black-nearly focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-black-nearly"
+	>
+		Pet the poros
+	</button>
 </header>
+
+<style>
+	/* The size stays the same for the still picture and the canvas. On a small phone the height
+	   follows the width, so that the ends of the mustache stay on the screen. */
+	.hero {
+		height: min(520px, 133vw);
+		touch-action: pan-y;
+	}
+
+	@media (min-width: 768px) {
+		.hero {
+			height: 660px;
+		}
+	}
+</style>
+
+<script>
+	import "../scripts/hero";
+</script>

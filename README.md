@@ -31,13 +31,29 @@ size of its white frame to `scripts/make-braum-pictures.ts`, and then run:
 npm run pictures
 ```
 
+## 3D scene
+
+The top of `/` shows a still picture, and then the Three.js scene in `src/scene/` replaces it. The
+still picture stays for reduced motion, data saver, no WebGL2, or an error. After a change to the
+look of the scene, make the still pictures again. This needs Google Chrome:
+
+```sh
+npm run scene-pictures
+```
+
+## Test
+
+```sh
+npm test
+```
+
 ## Deploy
 
 The site is a Cloudflare Worker with static assets only. `wrangler.jsonc` has the settings, and
 `public/_headers` has the response headers.
 
 A push to `main` builds and deploys the site with `.github/workflows/deploy.yml`. You can also start
-the workflow from the Actions tab. Pull requests only run the build.
+the workflow from the Actions tab. Pull requests only run the tests and the build.
 
 The workflow needs two repository secrets:
 

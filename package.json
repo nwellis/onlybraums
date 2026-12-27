@@ -8,16 +8,22 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "pictures": "node scripts/make-braum-pictures.ts"
+    "pictures": "node scripts/make-braum-pictures.ts",
+    "scene-pictures": "node scripts/make-scene-pictures.ts",
+    "test": "vitest run"
   },
   "dependencies": {
     "@astrojs/mdx": "^1.0.1",
     "@astrojs/tailwind": "^5.0.0",
     "@fontsource/pacifico": "^5.0.8",
     "astro": "^3.0.9",
-    "tailwindcss": "^3.3.3"
+    "tailwindcss": "^3.3.3",
+    "three": "^0.188.0"
   },
   "devDependencies": {
-    "sharp": "^0.32.5"
+    "@types/three": "^0.188.0",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.32.5",
+    "vitest": "^5.1.2"
   }
 }
