@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from "astro:content";
+import "../styles/braum-card.css";
+import Mustache from "./Mustache.astro";
+
+interface Props {
+	job: CollectionEntry<"job">["data"];
+}
+
+const { job } = Astro.props;
+---
+
+<article class="braum-card">
+	<div class="braum-card-side h-full">
+		<div class="braum-card-panel sm:p-6">
+			<Mustache class="w-20 text-magenta" />
+			<h2 class="font-header text-3xl">{job.title}</h2>
+			<p class="text-lg leading-snug">{job.description}</p>
+		</div>
+	</div>
+</article>

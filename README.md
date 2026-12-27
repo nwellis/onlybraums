@@ -33,9 +33,12 @@ npm run pictures
 
 ## 3D scene
 
-The top of `/` shows a still picture, and then the Three.js scene in `src/scene/` replaces it. The
-still picture stays for reduced motion, data saver, no WebGL2, or an error. After a change to the
-look of the scene, make the still pictures again. This needs Google Chrome:
+The top of `/` and `/careers` shows a still picture, and then the Three.js scene in `src/scene/`
+replaces it. The still picture stays for reduced motion, data saver, no WebGL2, or an error. The 404
+page has only a still picture.
+
+`src/scene/scenes.ts` sets the poros, the neckties, and the large mustache for each page. After a
+change to the look of a scene, make the still pictures again. This needs Google Chrome:
 
 ```sh
 npm run scene-pictures

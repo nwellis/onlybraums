@@ -1,64 +1,14 @@
 ---
-// The still pictures come from the real scene: npm run scene-pictures.
-// src/scene/stage.ts has the layout for each side of this breakpoint.
-const WIDE = "(min-width: 768px)";
+import PetButton from "./PetButton.astro";
+import SceneHeader from "./SceneHeader.astro";
 ---
 
-<header data-hero data-wide={WIDE} class="hero relative -mt-16 overflow-hidden bg-pink text-center md:-mt-20">
-	<picture>
-		<source media={WIDE} srcset="/assets/scene/scene-wide.webp" width="3840" height="1170" />
-		<img
-			src="/assets/scene/scene-phone.webp"
-			width="1536"
-			height="1200"
-			alt="Fluffy white poros with small mustaches stand under one very large mustache."
-			fetchpriority="high"
-			class="absolute inset-0 h-full w-full object-cover"
-		/>
-	</picture>
-	<div class="relative px-4 pt-[72px] md:pt-[84px]">
-		<h1 class="title font-header text-magenta">
-			Only Braums {"<3"}
-		</h1>
-		<p class="mt-2 text-[clamp(14px,4.1vw,16px)] font-semibold md:mt-4 md:text-[21px]">
-			Find your next adventure… your next Braum
-		</p>
-	</div>
-	<button
-		type="button"
-		data-pet
-		hidden
-		class="button absolute inset-x-0 bottom-5 mx-auto w-fit whitespace-nowrap"
-	>
-		Pet the poros
-	</button>
-</header>
-
-<style>
-	/* The size stays the same for the still picture and the canvas. On a small phone the height
-	   follows the width, so that the ends of the mustache stay on the screen. */
-	.hero {
-		height: min(600px, 154vw);
-		touch-action: pan-y;
-	}
-
-	.title {
-		font-size: min(46px, 11.8vw);
-		line-height: 1.4;
-		text-shadow: 0 3px 0 #fff;
-	}
-
-	@media (min-width: 768px) {
-		.hero {
-			height: 780px;
-		}
-
-		.title {
-			font-size: 86px;
-		}
-	}
-</style>
-
-<script>
-	import "../scripts/hero";
-</script>
+<SceneHeader scene="home" alt="Fluffy white poros with small mustaches stand under one very large mustache.">
+	<h1 class="title font-header text-magenta">
+		Only Braums {"<3"}
+	</h1>
+	<p class="mt-2 text-[clamp(14px,4.1vw,16px)] font-semibold md:mt-4 md:text-[21px]">
+		Find your next adventure… your next Braum
+	</p>
+	<PetButton slot="action" />
+</SceneHeader>

@@ -1,0 +1,58 @@
+---
+import type { SceneName } from "../scene/scenes";
+
+// The still pictures come from the real scene: npm run scene-pictures.
+// src/scene/scenes.ts has the layout for each side of this breakpoint.
+const WIDE = "(min-width: 768px)";
+
+interface Props {
+	scene: SceneName;
+	/** Describes the still picture. */
+	alt: string;
+}
+
+const { scene, alt } = Astro.props;
+---
+
+<header data-hero={scene} data-wide={WIDE} class="hero relative -mt-16 overflow-hidden bg-pink text-center md:-mt-20">
+	<picture>
+		<source media={WIDE} srcset={`/assets/scene/${scene}-wide.webp`} width="3840" height="1170" />
+		<img
+			src={`/assets/scene/${scene}-phone.webp`}
+			width="1536"
+			height="1200"
+			alt={alt}
+			fetchpriority="high"
+			class="absolute inset-0 h-full w-full object-cover"
+		/>
+	</picture>
+	<div class="relative px-4 pt-[72px] md:pt-[84px]">
+		<slot />
+	</div>
+	<slot name="action" />
+</header>
+
+<style>
+	/* The size stays the same for the still picture and the canvas. On a small phone the height
+	   follows the width, so that the ends of the mustache stay on the screen. */
+	.hero {
+		height: min(600px, 154vw);
+		touch-action: pan-y;
+	}
+
+	.hero :global(.title) {
+		font-size: min(46px, 11.8vw);
+		line-height: 1.4;
+		text-shadow: 0 3px 0 #fff;
+	}
+
+	@media (min-width: 768px) {
+		.hero {
+			height: 780px;
+		}
+
+		.hero :global(.title) {
+			font-size: 86px;
+		}
+	}
+</style>

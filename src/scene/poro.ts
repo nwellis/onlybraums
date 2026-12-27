@@ -29,6 +29,8 @@ export interface PoroPlace {
   x: number;
   z: number;
   scale: number;
+  /** Turns the poro to the side, in radians. */
+  turn?: number;
 }
 
 function drawTexture(width: number, height: number, draw: (context: CanvasRenderingContext2D) => void) {
@@ -127,6 +129,7 @@ export class Poro {
   readonly body: Mesh;
   private readonly figure = new Group();
   private readonly eyes = new Group();
+  private readonly tongue: Mesh;
   private readonly fur: ShaderMaterial;
   private readonly hop = createHop();
   private readonly bend = new Vector3();
@@ -162,7 +165,7 @@ export class Poro {
       this.addBall(this.eyes, parts.glint, [x - 0.04, 0.12, 0.895], [0.016, 0.016, 0.016]);
       this.addBall(this.figure, parts.foot, [0.3 * side, -0.8, 0.3], [0.17, 0.12, 0.22]);
     }
-    this.addBall(this.figure, parts.tongue, [0, -0.3, 0.86], [0.12, 0.17, 0.06]);
+    this.tongue = this.addBall(this.figure, parts.tongue, [0, -0.3, 0.86], [0.12, 0.17, 0.06]);
 
     const mustache = createMustache(
       parts.strands,
@@ -173,6 +176,13 @@ export class Poro {
     mustache.scale.setScalar(MUSTACHE_SCALE);
     mustache.position.set(0, -0.09, 0.95);
     this.figure.add(mustache);
+  }
+
+  /** Puts a necktie below the mustache. The tongue stays in, to look serious. */
+  wear(necktie: Group) {
+    necktie.position.set(0, -0.31, 0.95);
+    this.tongue.visible = false;
+    this.figure.add(necktie);
   }
 
   private addBall(
@@ -195,6 +205,7 @@ export class Poro {
     this.floor = FLOOR + 0.92 * place.scale;
     this.root.position.set(place.x, this.floor + this.hop.height, place.z);
     this.root.scale.setScalar(place.scale);
+    this.root.rotation.y = place.turn ?? 0;
   }
 
   jump(speed: number, delay = 0) {
