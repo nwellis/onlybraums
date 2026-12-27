@@ -1,0 +1,54 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { PICTURE_WIDTHS, pictureUrl } from "../pictures";
+import "../styles/braum-card.css";
+import PostDate from "./PostDate.astro";
+
+interface Props {
+	post: CollectionEntry<"blog">;
+	writer: CollectionEntry<"braum">["data"];
+	/** Load the picture at once, for cards in the first row. */
+	eager?: boolean;
+}
+
+const { post, writer, eager = false } = Astro.props;
+const { slug, data: { title, summary, date } } = post;
+const { name, image, shine } = writer;
+
+// Matches the grid in blog/index.astro, minus the 8px frame on both sides.
+const sizes = [
+	"(min-width: 1152px) 331px",
+	"(min-width: 1024px) calc((100vw - 112px) / 3 - 16px)",
+	"(min-width: 640px) calc((100vw - 80px) / 2 - 16px)",
+	"calc(100vw - 48px)",
+].join(", ");
+---
+
+<article class="braum-card" style={shine && `--shine: ${shine}`}>
+	<a
+		href={`/blog/${slug}`}
+		class="braum-card-side group h-full"
+		aria-labelledby={`${slug}-title ${slug}-writer`}
+		aria-describedby={`${slug}-summary`}
+	>
+		<div class="braum-card-picture">
+			<img
+				src={pictureUrl(image, PICTURE_WIDTHS[0])}
+				srcset={PICTURE_WIDTHS.map((width) => `${pictureUrl(image, width)} ${width}w`).join(", ")}
+				sizes={sizes}
+				width="960"
+				height="960"
+				loading={eager ? "eager" : "lazy"}
+				decoding="async"
+				alt={name}
+			/>
+		</div>
+		<div class="braum-card-panel">
+			<h2 id={`${slug}-title`} class="font-header text-[26px] leading-snug group-hover:text-magenta">{title}</h2>
+			<p class="font-semibold">
+				<span id={`${slug}-writer`}>by {name}</span> · <PostDate date={date} />
+			</p>
+			<p id={`${slug}-summary`} class="text-[17px] leading-snug">{summary}</p>
+		</div>
+	</a>
+</article>

@@ -1,0 +1,11 @@
+---
+interface Props {
+	date: Date;
+}
+
+const { date } = Astro.props;
+// A date without a time is midnight UTC, so other time zones can show the wrong day.
+const text = date.toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
+---
+
+<time datetime={date.toISOString().slice(0, 10)}>{text}</time>

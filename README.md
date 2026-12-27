@@ -31,6 +31,11 @@ size of its white frame to `scripts/make-braum-pictures.ts`, and then run:
 npm run pictures
 ```
 
+## Blog
+
+Each file in `src/content/blog/` is one post on `/blog`. The `author` is the file name of a Braum in
+`src/content/braum/`, such as `4-zac`. The picture, name, and color come from that Braum.
+
 ## 3D scene
 
 The top of `/` and `/careers` shows a still picture, and then the Three.js scene in `src/scene/`

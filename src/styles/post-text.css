@@ -1,0 +1,33 @@
+/* The text of a blog post. The posts are plain Markdown, so the tags have no classes. */
+.post-text {
+  display: grid;
+  gap: 1.125rem;
+  margin-top: 2rem;
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+.post-text h2 {
+  margin: 0.75rem 0 -0.75rem;
+  font-family: theme("fontFamily.header");
+  font-size: 1.5rem;
+}
+
+.post-text :is(ol, ul) {
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 1.5rem;
+}
+
+.post-text ol {
+  list-style: decimal;
+}
+
+.post-text ul {
+  list-style: disc;
+}
+
+.post-text li::marker {
+  font-weight: 700;
+  color: theme("colors.magenta");
+}
