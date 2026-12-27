@@ -1,0 +1,36 @@
+---
+import Mustache from "../../components/Mustache.astro";
+import PostCard from "../../components/PostCard.astro";
+import Layout from "../../layouts/Layout.astro";
+import { getPosts } from "../../posts";
+
+const posts = await getPosts();
+
+// The widest screen shows three cards in the first row.
+const FIRST_ROW = 3;
+---
+
+<Layout
+	title="The Braum Blog | Only Braums"
+	description="The Braums write about pools, chairs, naps, and bananas. Nobody stopped them."
+>
+	<header class="-mt-16 bg-pink px-4 pb-9 pt-20 text-center md:-mt-20 md:pb-12 md:pt-24">
+		<Mustache class="mx-auto w-24 md:w-32" />
+		<h1 class="mt-2 font-header text-[clamp(36px,11vw,72px)] leading-snug text-magenta [text-shadow:0_3px_0_#fff]">The Braum Blog</h1>
+		<p class="mx-auto mt-3 max-w-[560px] md:mt-6 text-lg font-semibold md:text-xl">
+			Somebody gave the Braums a keyboard. The poros check the spelling. The poros cannot read.
+		</p>
+	</header>
+	<div class="barber-stripe"></div>
+	<div class="scallops text-pink"></div>
+
+	<main class="container max-w-6xl px-4 pb-24 pt-10 sm:px-6 md:pt-14">
+		<ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+			{posts.map(({ post, writer }, i) => (
+				<li data-animate-in class="min-w-0 animate-in-start duration-700 transition">
+					<PostCard post={post} writer={writer} eager={i < FIRST_ROW} />
+				</li>
+			))}
+		</ul>
+	</main>
+</Layout>

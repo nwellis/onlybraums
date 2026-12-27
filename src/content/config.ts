@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs";
-import { defineCollection, z } from "astro:content";
+import { defineCollection, reference, z } from "astro:content";
 import { PICTURE_WIDTHS, pictureUrl } from "../pictures";
 
 const stat = z.object({ label: z.string().min(1), value: z.string().min(1) }).strict();
@@ -41,7 +41,21 @@ const jobCollections = defineCollection({
   }),
 });
 
+const blogCollection = defineCollection({
+  type: "content",
+  schema: z
+    .object({
+      title: z.string().min(1),
+      summary: z.string().min(1),
+      date: z.date(),
+      // The file name of the writer in src/content/braum/, without ".mdx".
+      author: reference("braum"),
+    })
+    .strict(),
+});
+
 export const collections = {
+  blog: blogCollection,
   braum: braumCollection,
   job: jobCollections,
 };
