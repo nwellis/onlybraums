@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import BraumCard from '../components/BraumCard.astro';
 import Hero from '../components/Hero.astro';
-import Mustache from '../components/Mustache.astro';
+import PlumPanel from '../components/PlumPanel.astro';
 import Layout from '../layouts/Layout.astro';
 
 const braums = await getCollection("braum")
@@ -33,13 +33,13 @@ const FIRST_ROW = 3;
 			</ul>
 		</section>
 
-		<section class="mt-14 flex flex-col items-start gap-5 rounded-[28px] bg-plum px-7 py-8 text-white [--focus:white] md:mt-[72px] md:flex-row md:items-center md:px-8 lg:gap-9 lg:px-[52px] md:py-11">
-			<Mustache class="w-[104px] shrink-0 -rotate-[8deg] text-pink lg:w-[150px]" />
-			<div class="md:mr-auto">
-				<h2 class="font-header text-[38px] leading-snug">Join the Braums</h2>
-				<p class="mt-1.5 text-lg">Help us bring the wonders of Braum to everyone.</p>
-			</div>
-			<a href="/careers" class="button button-light shrink-0">See open jobs</a>
-		</section>
+		<div class="mt-14 md:mt-[72px]">
+			<PlumPanel
+				title="Join the Braums"
+				text="Help us bring the wonders of Braum to everyone."
+				href="/careers"
+				action="See open jobs"
+			/>
+		</div>
 	</main>
 </Layout>

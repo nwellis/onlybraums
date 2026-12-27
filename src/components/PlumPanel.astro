@@ -1,0 +1,22 @@
+---
+import Mustache from "./Mustache.astro";
+
+interface Props {
+	title: string;
+	text: string;
+	href: string;
+	/** The text of the button. */
+	action: string;
+}
+
+const { title, text, href, action } = Astro.props;
+---
+
+<section class="flex flex-col items-start gap-5 rounded-[28px] bg-plum px-7 py-8 text-white [--focus:white] md:flex-row md:items-center md:px-8 lg:gap-9 lg:px-[52px] md:py-11">
+	<Mustache class="w-[104px] shrink-0 -rotate-[8deg] text-pink lg:w-[150px]" />
+	<div class="md:mr-auto">
+		<h2 class="font-header text-[38px] leading-snug">{title}</h2>
+		<p class="mt-1.5 text-lg">{text}</p>
+	</div>
+	<a href={href} class="button button-light shrink-0">{action}</a>
+</section>

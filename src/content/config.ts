@@ -4,6 +4,8 @@ import { PICTURE_WIDTHS, pictureUrl } from "../pictures";
 
 const stat = z.object({ label: z.string().min(1), value: z.string().min(1) }).strict();
 
+const shine = z.string().regex(/^#[0-9a-f]{6}$/i, "Use a hex color such as #B441A8");
+
 const braumCollection = defineCollection({
   type: "content",
   schema: z
@@ -25,20 +27,22 @@ const braumCollection = defineCollection({
       tags: z.array(z.string()),
       stats: z.array(stat).length(3).optional(),
       effect: z.enum(["gloop", "frost"]).optional(),
-      shine: z
-        .string()
-        .regex(/^#[0-9a-f]{6}$/i, "Use a hex color such as #B441A8")
-        .optional(),
+      shine: shine.optional(),
     })
     .strict(),
 });
 
 const jobCollections = defineCollection({
   type: "content",
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-  }),
+  schema: z
+    .object({
+      title: z.string().min(1),
+      description: z.string().min(1),
+      facts: z.array(stat).length(3),
+      filled: z.boolean().default(false),
+      shine,
+    })
+    .strict(),
 });
 
 const blogCollection = defineCollection({
