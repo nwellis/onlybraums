@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Page not found | Only Braums">
+	<div class="h-full grid grid-rows-header-footer">
+		<header class="container px-4 py-4 flex flex-col gap-4">
+			<h1 class="font-header text-black-nearly text-4xl ">
+				<a href="/" class="hover:animate-pulse">Only Braums</a>{" "}<span class="text-accent">404</span>
+			</h1>
+			<h2 class="text-black-nearly text-2xl">
+				There is no Braum on this page.
+			</h2>
+		</header>
+
+		<main class="container max-w-3xl flex flex-col items-center text-black px-4 py-8">
+			<p class="text-xl"><a class="underline" href="/">Go back to all the Braums</a></p>
+		</main>
+
+		<footer class="bg-black-nearly text-background">
+			<div class="container px-4 py-8 flex flex-row">
+				<h2 class="flex-1 font-header text-3xl"></h2>
+				<div class="flex flex-col gap-1">
+					<a class="text-accent-light text-2xl underline" href="/">Home</a>
+					<a class="text-accent-light text-2xl underline" href="/careers">Careers</a>
+				</div>
+			</div>
+		</footer>
+	</div>
+</Layout>
