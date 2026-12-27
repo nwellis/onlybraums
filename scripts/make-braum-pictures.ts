@@ -14,6 +14,7 @@ const SIZES = [
 // warwick-human covers the frame, so a search for white pixels misses it.
 const FRAMES = {
   ashe: { top: 60, right: 40, bottom: 82, left: 40 },
+  ornn: { top: 0, right: 0, bottom: 0, left: 0 },
   "pool-sett": { top: 18, right: 18, bottom: 60, left: 48 },
   rengar: { top: 54, right: 32, bottom: 62, left: 36 },
   sett: { top: 34, right: 32, bottom: 46, left: 44 },
