@@ -1,0 +1,67 @@
+---
+import type { InferGetStaticPropsType } from "astro";
+import PostDate from "../../components/PostDate.astro";
+import Layout from "../../layouts/Layout.astro";
+import { PICTURE_WIDTHS, pictureUrl } from "../../pictures";
+import { getPosts } from "../../posts";
+import "../../styles/braum-card.css";
+import "../../styles/post-text.css";
+
+export const getStaticPaths = async () => {
+	const posts = await getPosts();
+	return posts.map(({ post, writer }, i) => ({
+		params: { slug: post.slug },
+		props: { post, writer, newer: posts[i - 1]?.post, older: posts[i + 1]?.post },
+	}));
+};
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { post, writer, newer, older } = Astro.props;
+const { title, summary, date } = post.data;
+const { Content } = await post.render();
+
+const others = [
+	{ label: "Older post", post: older, side: "" },
+	{ label: "Newer post", post: newer, side: "sm:col-start-2 sm:text-right" },
+];
+---
+
+<Layout title={`${title} | Only Braums`} description={summary}>
+	<main class="container max-w-[728px] px-4 pb-24 pt-4 sm:px-6 md:pt-6">
+		<article class="braum-card !h-auto" style={writer.shine && `--shine: ${writer.shine}`}>
+			<div class="braum-card-side">
+				<div class="rounded-[13px] bg-[#fffdfa] px-4 py-6 sm:px-10 sm:py-10">
+					<header class="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-7">
+						<img
+							src={pictureUrl(writer.image, PICTURE_WIDTHS[0])}
+							width="480"
+							height="480"
+							alt={writer.name}
+							class="w-32 shrink-0 rounded-[20px] border-4 border-[--shine] sm:w-44"
+						/>
+						<div>
+							<h1 class="font-header text-[32px] leading-snug text-magenta sm:text-[42px]">{title}</h1>
+							<p class="mt-2 text-lg font-semibold">
+								by {writer.name} · <PostDate date={date} />
+							</p>
+						</div>
+					</header>
+					<div class="post-text">
+						<Content />
+					</div>
+				</div>
+			</div>
+		</article>
+
+		<nav aria-label="More posts" class="mt-10 grid gap-5 sm:grid-cols-2">
+			{others.map(({ label, post, side }) => post && (
+				<a href={`/blog/${post.slug}`} class:list={["button button-light", side || "sm:text-left"]}>
+					<span class="block text-sm">{label}</span>
+					<span class="block font-header text-xl font-normal text-magenta">{post.data.title}</span>
+				</a>
+			))}
+			<a href="/blog" class="button justify-self-center sm:col-span-2">Back to all posts</a>
+		</nav>
+	</main>
+</Layout>
