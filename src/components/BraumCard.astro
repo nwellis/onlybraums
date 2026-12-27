@@ -4,6 +4,7 @@ import { PICTURE_WIDTHS, pictureUrl } from "../pictures";
 import "../styles/braum-card.css";
 import Frost from "./Frost.astro";
 import Gloop from "./Gloop.astro";
+import Mustache from "./Mustache.astro";
 
 interface Props {
 	braum: CollectionEntry<"braum">["data"];
@@ -20,9 +21,9 @@ const percent = (value: string) =>
 
 // Matches the grid in index.astro, minus the 8px frame on both sides.
 const sizes = [
-	"(min-width: 1152px) 336px",
-	"(min-width: 1024px) calc((100vw - 96px) / 3 - 16px)",
-	"(min-width: 640px) calc((100vw - 64px) / 2 - 16px)",
+	"(min-width: 1152px) 331px",
+	"(min-width: 1024px) calc((100vw - 112px) / 3 - 16px)",
+	"(min-width: 640px) calc((100vw - 80px) / 2 - 16px)",
 	"calc(100vw - 48px)",
 ].join(", ");
 ---
@@ -46,19 +47,19 @@ const sizes = [
 				</div>
 				<div class="braum-card-panel">
 					<h3 class="font-header text-3xl">{name}</h3>
-					<p class="text-lg leading-snug">{teaser}</p>
-					<ul class="flex flex-wrap gap-1 font-semibold">
+					<p class="text-[17px] leading-snug">{teaser}</p>
+					<ul class="flex flex-wrap gap-1 text-sm font-semibold">
 						{tags.map((tag) => (
 							<li
 								class:list={[
 									"px-3 py-0.5 text-white rounded-full",
-									effect === "gloop" ? "bg-green-700" : "bg-black-nearly",
+									effect === "gloop" ? "bg-green-700" : "bg-ink",
 								]}
 							>{tag}</li>
 						))}
 					</ul>
 					{stats && (
-						<button type="button" class="braum-card-button" data-flip>
+						<button type="button" class="braum-card-button button" data-flip>
 							Show stats<span class="sr-only"> of {name}</span>
 						</button>
 					)}
@@ -69,9 +70,7 @@ const sizes = [
 			{stats && (
 				<div class="braum-card-side braum-card-back" data-back>
 					<div class="braum-card-panel">
-						<svg class="braum-card-mustache" viewBox="0 0 120 44" aria-hidden="true">
-							<path d="M60 12C52 0 34 2 27 14 21 24 12 25 4 16c0 16 14 26 30 25 12-1 21-7 26-15 5 8 14 14 26 15 16 1 30-9 30-25-8 9-17 8-23-2C86 2 68 0 60 12Z" />
-						</svg>
+						<Mustache class="mx-auto mt-2 w-28" />
 						<h3 class="braum-card-back-name font-header text-3xl">{name}</h3>
 						<dl class="braum-card-stats">
 							{stats.map(({ label, value }) => {
@@ -89,7 +88,7 @@ const sizes = [
 								);
 							})}
 						</dl>
-						<button type="button" class="braum-card-button" data-flip>
+						<button type="button" class="braum-card-button button" data-flip>
 							Show picture<span class="sr-only"> of {name}</span>
 						</button>
 					</div>

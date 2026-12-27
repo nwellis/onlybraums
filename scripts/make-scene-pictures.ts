@@ -9,8 +9,8 @@ const OUTPUT = "public/assets/scene";
 
 // Each picture is as wide as the widest screen that shows it, and as high as the hero there.
 const PICTURES = [
-  { name: "scene-wide", width: 2560, height: 660, pixelRatio: 1.5, quality: 84 },
-  { name: "scene-phone", width: 768, height: 520, pixelRatio: 2, quality: 80 },
+  { name: "scene-wide", width: 2560, height: 780, pixelRatio: 1.5, quality: 84 },
+  { name: "scene-phone", width: 768, height: 600, pixelRatio: 2, quality: 80 },
 ];
 
 await mkdir(OUTPUT, { recursive: true });

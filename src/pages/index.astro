@@ -1,8 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import BraumCard from '../components/BraumCard.astro';
-import Footer from '../components/Footer.astro';
 import Hero from '../components/Hero.astro';
+import Mustache from '../components/Mustache.astro';
 import Layout from '../layouts/Layout.astro';
 
 const braums = await getCollection("braum")
@@ -12,10 +12,18 @@ const FIRST_ROW = 3;
 ---
 
 <Layout title="Only Braums">
-	<div class="h-full grid grid-rows-header-footer">
-		<Hero />
+	<Hero />
+	<div class="barber-stripe"></div>
+	<div class="scallops text-pink"></div>
 
-		<main class="container max-w-6xl px-4 py-8">
+	<main class="container max-w-6xl px-4 pb-24 sm:px-6">
+		<section id="braums" class="pt-14 md:pt-[72px]">
+			<div class="mb-8 text-center md:mb-10">
+				<p class="inline-block rounded-full bg-pink px-3.5 py-1.5 text-sm font-bold text-plum">
+					{braums.length} Braums, {braums.length} mustaches
+				</p>
+				<h2 class="mt-2.5 font-header text-[38px] leading-snug md:text-[50px]">Meet the Braums</h2>
+			</div>
 			<ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
 				{braums.map((braum, i) => (
 					<li data-animate-in class="min-w-0 animate-in-start duration-700 transition">
@@ -23,8 +31,15 @@ const FIRST_ROW = 3;
 					</li>
 				))}
 			</ul>
-		</main>
+		</section>
 
-		<Footer message="That's all the Braums for now, check back frequently for more Braums." />
-	</div>
+		<section class="mt-14 flex flex-col items-start gap-5 rounded-[28px] bg-plum px-7 py-8 text-white [--focus:white] md:mt-[72px] md:flex-row md:items-center md:px-8 lg:gap-9 lg:px-[52px] md:py-11">
+			<Mustache class="w-[104px] shrink-0 -rotate-[8deg] text-pink lg:w-[150px]" />
+			<div class="md:mr-auto">
+				<h2 class="font-header text-[38px] leading-snug">Join the Braums</h2>
+				<p class="mt-1.5 text-lg">Help us bring the wonders of Braum to everyone.</p>
+			</div>
+			<a href="/careers" class="button button-light shrink-0">See open jobs</a>
+		</section>
+	</main>
 </Layout>

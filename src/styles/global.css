@@ -2,6 +2,78 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  body {
+    background: theme("colors.cream") url("./wallpaper.svg");
+  }
+
+  /* A dark surface sets --focus to a light color. */
+  :focus-visible {
+    outline: 3px solid var(--focus, theme("colors.ink"));
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .button {
+    --face: theme("colors.magenta");
+    --edge: #7f2676;
+    padding: 0.6875rem 1.375rem;
+    border-radius: 14px;
+    font-weight: 700;
+    text-align: center;
+    color: #fff;
+    background: var(--face);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.33),
+      0 4px 0 var(--edge);
+    transition:
+      transform 0.1s,
+      box-shadow 0.1s,
+      filter 0.2s;
+  }
+
+  .button-light {
+    --face: #fff;
+    --edge: #dcb6d2;
+    color: theme("colors.ink");
+  }
+
+  .button:hover {
+    filter: brightness(0.93);
+  }
+
+  .button:active {
+    transform: translateY(3px);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.33),
+      0 1px 0 var(--edge);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .button {
+      transition: none;
+    }
+  }
+
+  .barber-stripe {
+    height: 12px;
+    background: repeating-linear-gradient(
+      120deg,
+      theme("colors.magenta") 0 22px,
+      theme("colors.cream") 22px 44px,
+      theme("colors.plum.DEFAULT") 44px 66px,
+      theme("colors.cream") 66px 88px
+    );
+  }
+
+  /* A row of half circles that hang down. The text color sets their color. */
+  .scallops {
+    height: 20px;
+    background: radial-gradient(circle at 50% 0, currentColor 19.5px, transparent 20px) 50% 0 / 40px 20px;
+  }
+}
+
 /* Without scripts, everything stays visible. */
 .js .animate-in-start {
   @apply motion-safe:opacity-0 motion-safe:blur-sm motion-safe:-translate-x-4;
@@ -12,7 +84,7 @@
 }
 
 body::-webkit-scrollbar {
-  @apply w-2 bg-black-nearly;
+  @apply w-2 bg-plum-deep;
 }
 
 body::-webkit-scrollbar-track {
@@ -20,5 +92,5 @@ body::-webkit-scrollbar-track {
 }
 
 body::-webkit-scrollbar-thumb {
-  @apply outline outline-1 bg-accent rounded-lg;
+  @apply outline outline-1 bg-magenta rounded-lg;
 }
