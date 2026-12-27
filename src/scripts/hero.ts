@@ -1,5 +1,6 @@
-// Replaces the still picture in the hero with the 3D scene, when the visitor and the device allow it.
+// Replaces the still picture in the page header with the 3D scene, when the visitor and the device allow it.
 import type { PoroScene } from "../scene";
+import type { SceneName } from "../scene/scenes";
 import { loadScene, readVisitor } from "../scene/support";
 
 const hero = document.querySelector<HTMLElement>("[data-hero]");
@@ -25,7 +26,8 @@ async function start(hero: HTMLElement, button: HTMLButtonElement) {
   scene = await loadScene(readVisitor(), async () => {
     const { createScene } = await import("../scene");
     const wide = matchMedia(hero.dataset.wide!);
-    return createScene({ host: hero, wide, onLost: showStillPicture });
+    const name = hero.dataset.hero as SceneName;
+    return createScene({ name, host: hero, wide, onLost: showStillPicture });
   });
   if (!scene) return;
 

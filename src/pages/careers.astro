@@ -1,46 +1,75 @@
 ---
 import { getCollection } from 'astro:content';
+import Interview from '../components/Interview.astro';
+import JobCard from '../components/JobCard.astro';
+import Perks from '../components/Perks.astro';
+import PetButton from '../components/PetButton.astro';
+import PlumPanel from '../components/PlumPanel.astro';
+import SceneHeader from '../components/SceneHeader.astro';
 import Layout from '../layouts/Layout.astro';
 
 const jobs = await getCollection("job")
+const open = jobs.filter((job) => !job.data.filled).length;
 ---
 
-<Layout title="Only Braums">
-	<header data-animate-in class:list={[
-		"animate-in-start duration-700 transition",
-		"container max-w-6xl px-4 sm:px-6 py-4 flex flex-col gap-4",
-	]}>
-		<h1 class="font-header text-4xl">
-			<a href="/" class="hover:animate-pulse">Only Braums</a>{" "}<span class="text-magenta">Careers</span>
-		</h1>
-		<h2 class="text-2xl">
+<Layout
+	title="Careers | Only Braums"
+	description="Six silly jobs, endless bananas, and 23 naps per day. Everybody gets hired. The poros are very bad at saying no."
+>
+	<SceneHeader scene="careers" alt="Three fluffy white poros with small mustaches wear neckties, ready for a job interview.">
+		<h1 class="title font-header text-magenta">Careers</h1>
+		<p class="mx-auto mt-1 max-w-[680px] text-[clamp(14px,4.1vw,16px)] font-semibold leading-snug md:mt-2 md:text-[21px]">
 			Looking to bring you passion into something that matters in this world? Look no further, help us bring the wonders of braum to everyone.
-		</h2>
-	</header>
+		</p>
+		<PetButton slot="action" />
+	</SceneHeader>
+	<div class="barber-stripe"></div>
+	<div class="scallops text-pink"></div>
 
-	<main class="container max-w-3xl flex flex-col items-center px-4 py-8">
-		{jobs.map((job, i) => (
-			<div
-				data-animate-in
-				class:list={[
-					"animate-in-start duration-700 transition",
-					"w-full flex gap-4 py-6",
-					"flex-col md:flex-row",
-				]}
-			>
-				<div class:list={[
-					"flex-1 flex flex-col gap-4",
-				]}>
-					<h3 class:list={[
-						"font-header text-3xl",
-					]}>{job.data.title}</h3>
-					<p class:list={[
-						"text-xl",
-					]}>
-						{job.data.description}
-					</p>
-				</div>
+	<main>
+		<section class="container max-w-6xl px-4 pb-16 pt-14 sm:px-6 md:pb-20 md:pt-[72px]">
+			<div class="mb-8 text-center md:mb-10">
+				<p class="inline-block rounded-full bg-pink px-3.5 py-1.5 text-sm font-bold text-plum">
+					{jobs.length} jobs, {open} open, 0 make sense
+				</p>
+				<h2 class="mt-2.5 font-header text-[38px] leading-snug md:text-[50px]">Open jobs</h2>
+				<p class="mx-auto mt-2 max-w-[560px] text-lg leading-snug">
+					Psst! This is a joke, and these are not real jobs. We cannot pay you. The poros ate the money.
+				</p>
 			</div>
-		))}
+			<ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+				{jobs.map((job) => (
+					<li data-animate-in class="min-w-0 animate-in-start duration-700 transition">
+						<JobCard job={job.data} />
+					</li>
+				))}
+			</ul>
+		</section>
+
+		<section class="bg-pink">
+			<div class="scallops text-cream"></div>
+			<div class="container max-w-5xl px-4 pb-12 pt-10 sm:px-6 md:pb-16 md:pt-14">
+				<h2 class="mb-9 text-center font-header text-[38px] leading-snug md:mb-12 md:text-[50px]">What you get</h2>
+				<Perks />
+			</div>
+		</section>
+		<div class="scallops text-pink"></div>
+
+		<section class="container max-w-4xl px-4 pt-12 sm:px-6 md:pt-16">
+			<div class="mb-8 text-center">
+				<h2 class="font-header text-[38px] leading-snug md:text-[50px]">Your interview</h2>
+				<p class="mt-2 text-lg leading-snug">There are no wrong answers. There are no right answers. There is soup.</p>
+			</div>
+			<Interview />
+		</section>
+
+		<div class="container max-w-6xl px-4 pb-24 pt-14 sm:px-6 md:pt-[72px]">
+			<PlumPanel
+				title="See you yesterday"
+				text="Your team is very nice. One is sticky, one is asleep, and one is not Sett."
+				href="/#braums"
+				action="Meet your coworkers"
+			/>
+		</div>
 	</main>
 </Layout>

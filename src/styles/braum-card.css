@@ -110,10 +110,14 @@ html:not(.js) .braum-card-back-name {
   background: #fffdfa;
 }
 
+/* A side without a picture. */
+.braum-card-panel:only-child {
+  border-radius: 13px;
+}
+
 .braum-card-back .braum-card-panel {
   gap: 1.25rem;
   align-items: stretch;
-  border-radius: 13px;
   text-align: center;
 }
 

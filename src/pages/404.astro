@@ -1,18 +1,30 @@
 ---
+import SceneHeader from '../components/SceneHeader.astro';
 import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="Page not found | Only Braums">
-	<header class="container max-w-6xl px-4 sm:px-6 py-4 flex flex-col gap-4">
-		<h1 class="font-header text-4xl">
-			<a href="/" class="hover:animate-pulse">Only Braums</a>{" "}<span class="text-magenta">404</span>
-		</h1>
-		<h2 class="text-2xl">
-			There is no Braum on this page.
-		</h2>
-	</header>
-
-	<main class="container max-w-3xl flex flex-col items-center px-4 py-8">
-		<p class="text-xl"><a class="underline" href="/">Go back to all the Braums</a></p>
+	<main>
+		<SceneHeader scene="lost" alt="One lost poro with a small mustache stands alone and looks to the side.">
+			<h1 class="lost font-header text-magenta">404</h1>
+			<p class="text-lg font-semibold md:text-[21px]">There is no Braum on this page.</p>
+			<a slot="action" class="button absolute inset-x-0 bottom-5 mx-auto w-fit whitespace-nowrap" href="/">Go back to all the Braums</a>
+		</SceneHeader>
+		<div class="barber-stripe"></div>
 	</main>
 </Layout>
+
+<style>
+	.lost {
+		font-size: min(120px, 31vw);
+		line-height: 1.35;
+		text-shadow: 0 5px 0 #fff;
+		transform: rotate(-4deg);
+	}
+
+	@media (min-width: 768px) {
+		.lost {
+			font-size: 200px;
+		}
+	}
+</style>

@@ -11,44 +11,8 @@ import {
   type WebGLRenderer,
 } from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import type { PoroPlace } from "./poro";
+import type { Layout } from "./scenes";
 import { KEY_LIGHT, RIM_LIGHT } from "./shading";
-
-// The height of the hero sets the size of the picture, and its width only shows more or less of the
-// sides. The still picture with object-fit: cover does the same, so both match at each width.
-// Hero.astro keeps the hero wide enough for the mustache.
-export interface Layout {
-  cameraZ: number;
-  /** Moves the view down. Below 0 the scene goes down, to make room for the title. */
-  drop: number;
-  /** The width of the background glow, for a height of 1. */
-  glow: number;
-  places: PoroPlace[];
-}
-
-export const WIDE: Layout = {
-  cameraZ: 16.2,
-  drop: -0.28,
-  glow: 1.53,
-  places: [
-    { x: -2.75, z: 0.2, scale: 0.84 },
-    { x: -1.4, z: 1.7, scale: 0.6 },
-    { x: 0, z: 0.9, scale: 0.8 },
-    { x: 1.35, z: 1.8, scale: 0.55 },
-    { x: 2.75, z: 0.1, scale: 0.9 },
-  ],
-};
-
-export const PHONE: Layout = {
-  cameraZ: 18,
-  drop: -0.4,
-  glow: 0.7,
-  places: [
-    { x: -1.95, z: 0.2, scale: 0.88 },
-    { x: 0, z: 1.2, scale: 0.8 },
-    { x: 1.95, z: 0.1, scale: 0.94 },
-  ],
-};
 
 // The texture is two glows wide, so the outside is one plain color.
 function createBackground() {

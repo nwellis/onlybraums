@@ -36,11 +36,19 @@ npm run pictures
 Each file in `src/content/blog/` is one post on `/blog`. The `author` is the file name of a Braum in
 `src/content/braum/`, such as `4-zac`. The picture, name, and color come from that Braum.
 
+## Careers
+
+Each file in `src/content/job/` is one joke job on `/careers`, with three facts and a color. Add
+`filled: true` when somebody has the job.
+
 ## 3D scene
 
-The top of `/` shows a still picture, and then the Three.js scene in `src/scene/` replaces it. The
-still picture stays for reduced motion, data saver, no WebGL2, or an error. After a change to the
-look of the scene, make the still pictures again. This needs Google Chrome:
+The top of `/` and `/careers` shows a still picture, and then the Three.js scene in `src/scene/`
+replaces it. The still picture stays for reduced motion, data saver, no WebGL2, or an error. The 404
+page has only a still picture.
+
+`src/scene/scenes.ts` sets the poros, the neckties, and the large mustache for each page. After a
+change to the look of a scene, make the still pictures again. This needs Google Chrome:
 
 ```sh
 npm run scene-pictures

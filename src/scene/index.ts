@@ -18,18 +18,22 @@ import {
   createMustache,
   createStrands,
 } from "./mustache";
+import { createNecktie } from "./necktie";
 import { Poro, createPoroParts } from "./poro";
 import { LEVELS, Quality } from "./quality";
 import { createRandom } from "./random";
-import { PHONE, WIDE, createStage } from "./stage";
+import { SCENES, type SceneName, type SceneSetup } from "./scenes";
+import { createStage } from "./stage";
 
 const LONGEST_STEP = 0.04; // seconds
 const MUSTACHE_HEIGHT = 0.75;
 
 export interface SceneOptions {
+  /** The poros, the neckties and the mustache: see scenes.ts. */
+  name: SceneName;
   /** The canvas goes into this element and fills it. */
   host: HTMLElement;
-  /** The same media query as in Hero.astro. */
+  /** The same media query as in SceneHeader.astro. */
   wide: MediaQueryList;
   /** Runs when the browser takes the graphics context away. */
   onLost: () => void;
@@ -43,7 +47,7 @@ export type PoroScene = Awaited<ReturnType<typeof createScene>>;
 const rest = () => new Promise((done) => setTimeout(done));
 
 /** Builds the scene and draws the first frame. The scene does not move before play(). */
-export async function createScene({ host, wide, onLost, pixelRatio }: SceneOptions) {
+export async function createScene({ name, host, wide, onLost, pixelRatio }: SceneOptions) {
   const renderer = new WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
   const canvas = renderer.domElement;
   try {
@@ -60,6 +64,7 @@ export async function createScene({ host, wide, onLost, pixelRatio }: SceneOptio
   }
 
   async function buildScene() {
+    const setup: SceneSetup = SCENES[name];
     let shaderFailed = false;
     renderer.debug.onShaderError = () => (shaderFailed = true);
     renderer.shadowMap.enabled = true;
@@ -74,15 +79,20 @@ export async function createScene({ host, wide, onLost, pixelRatio }: SceneOptio
 
     const coreGeometry = createCore();
     const coreMaterial = createCoreMaterial();
-    const strands = createStrands(random, { count: 3600, segments: 22, width: 0.0085 });
-    const mustache = createMustache(strands, createHairMaterial(1), coreGeometry, coreMaterial);
     const mustacheHolder = new Group();
-    mustacheHolder.add(mustache.group);
+    let mustacheCore: Mesh | null = null;
+    if (setup.mustache) {
+      const strands = createStrands(random, { count: 3600, segments: 22, width: 0.0085 });
+      const mustache = createMustache(strands, createHairMaterial(1), coreGeometry, coreMaterial);
+      mustacheHolder.add(mustache.group);
+      mustacheCore = mustache.core;
+    }
     await rest();
 
     const core = { geometry: coreGeometry, material: coreMaterial };
     const parts = createPoroParts(random, LEVELS[0].furLayers, core);
-    const poros = WIDE.places.map((_, i) => new Poro(parts, i, random));
+    const poros = setup.wide.places.map((_, i) => new Poro(parts, i, random));
+    if (setup.neckties) poros.forEach((poro, i) => poro.wear(createNecktie(i)));
     const hearts = new Hearts(random);
     scene.add(mustacheHolder, hearts.group, ...poros.map((poro) => poro.root));
     await rest();
@@ -114,7 +124,7 @@ export async function createScene({ host, wide, onLost, pixelRatio }: SceneOptio
     function resize() {
       const { clientWidth: width, clientHeight: height } = host;
       if (!width || !height) return;
-      const layout = wide.matches ? WIDE : PHONE;
+      const layout = wide.matches ? setup.wide : setup.phone;
       poros.forEach((poro, i) => poro.setPlace(layout.places[i]));
       stage.resize(width, height, layout);
       renderer.setPixelRatio(
@@ -153,10 +163,11 @@ export async function createScene({ host, wide, onLost, pixelRatio }: SceneOptio
       if (event.target instanceof Element && event.target.closest("button, a")) return;
       raycaster.setFromCamera(readPointer(event), camera);
       const shown = shownPoros();
-      const targets = [mustache.core, ...shown.map((poro) => poro.body)];
+      const targets = shown.map((poro) => poro.body);
+      if (mustacheCore) targets.push(mustacheCore);
       const [hit] = raycaster.intersectObjects(targets, false);
       if (!hit) return;
-      if (hit.object === mustache.core) {
+      if (hit.object === mustacheCore) {
         spinSpeed += 9;
         shown.forEach((poro, i) => poro.jump(5, i * 0.07));
         hearts.add(new Vector3(0, 1, 1), 12);

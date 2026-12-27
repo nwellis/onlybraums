@@ -1,0 +1,70 @@
+---
+import { getEntry } from "astro:content";
+import { PICTURE_WIDTHS, pictureUrl } from "../pictures";
+
+const perks = [
+	{
+		title: "23 naps per day",
+		text: "Nap with Pretty Kitty in the sunny spot. Work starts after nap 23.",
+		braum: await getEntry("braum", "5-rengar"),
+		post: await getEntry("blog", "diary-of-a-pretty-kitty"),
+	},
+	{
+		title: "Endless bananas",
+		text: "Hungry? Banana. Sad? Banana. Too many bananas? Banana.",
+		braum: await getEntry("braum", "soraka"),
+		post: await getEntry("blog", "banana-healing"),
+	},
+	{
+		title: "A tested chair",
+		text: "Zac sat on your chair first. Then he sat through it. It is green now.",
+		braum: await getEntry("braum", "4-zac"),
+		post: await getEntry("blog", "chair-review"),
+	},
+	{
+		title: "Free sunscreen",
+		text: "You get a full bottle every morning. We work inside. Poolboy does not care.",
+		braum: await getEntry("braum", "1-poolboy"),
+	},
+	{
+		title: "A very cool desk",
+		text: "You sit next to Ashe. It is -40 there. Your ice cream is safe, but your nose is not.",
+		braum: await getEntry("braum", "ashe"),
+	},
+	{
+		title: "A good listener",
+		text: "Tell Zacphelios about your bad day. He says nothing. Then he sends Zac.",
+		braum: await getEntry("braum", "3-zacphelios"),
+	},
+];
+---
+
+<ul class="grid gap-x-10 gap-y-9 md:grid-cols-2 lg:gap-y-12">
+	{perks.map(({ title, text, braum, post }, i) => (
+		<li class:list={["flex items-center gap-4 sm:gap-6", i % 2 === 1 && "flex-row-reverse text-right md:flex-row md:text-left"]}>
+			<img
+				src={pictureUrl(braum.data.image, PICTURE_WIDTHS[0])}
+				width="480"
+				height="480"
+				loading="lazy"
+				decoding="async"
+				alt=""
+				style={`border-color: ${braum.data.shine}`}
+				class:list={[
+					"w-[104px] shrink-0 rounded-full border-[6px] bg-white sm:w-36",
+					i % 2 === 1 ? "rotate-6" : "-rotate-6",
+				]}
+			/>
+			<div class="min-w-0">
+				<p class="font-bold text-[#8a2a80]">{braum.data.name}</p>
+				<h3 class="font-header text-[26px] leading-snug">{title}</h3>
+				<p class="mt-1 text-[17px] leading-snug">{text}</p>
+				{post && (
+					<a href={`/blog/${post.slug}`} class="mt-1 inline-block py-1 font-bold underline decoration-2 underline-offset-4 hover:decoration-4">
+						Read “{post.data.title}”
+					</a>
+				)}
+			</div>
+		</li>
+	))}
+</ul>
