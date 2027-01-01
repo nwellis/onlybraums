@@ -10,5 +10,11 @@ import SceneHeader from "./SceneHeader.astro";
 	<p class="mt-2 text-[clamp(14px,4.1vw,16px)] font-semibold md:mt-4 md:text-[21px]">
 		Find your next adventure… your next Braum
 	</p>
-	<PetButton slot="action" />
+	<!-- hero.ts writes the text here, so that screen readers say it. -->
+	<p
+		role="status"
+		data-praise="Magnificent. Braum is proud."
+		class="pointer-events-none absolute inset-x-0 top-full whitespace-nowrap font-header text-[min(22px,5.6vw)] leading-snug text-plum [text-shadow:0_0_3px_#fff,0_0_8px_#fff,0_2px_0_#fff] md:text-[27px]"
+	></p>
+	<PetButton slot="action" comb />
 </SceneHeader>

@@ -47,6 +47,12 @@ The top of `/` and `/careers` shows a still picture, and then the Three.js scene
 replaces it. The still picture stays for reduced motion, data saver, no WebGL2, or an error. The 404
 page has only a still picture.
 
+On `/`, visitors can comb the large mustache with a drag or with the "Comb the mustache" button. When
+about 80% of the hair is neat, the page celebrates and starts again from zero.
+`src/scene/comb-field.ts` keeps the bend and the neatness of the hair in a small grid, and the hair
+shader in `src/scene/mustache.ts` reads it as a texture. `src/scene/comb.ts` is the comb. At rest the
+grid changes nothing, so the still pictures show the hair without it.
+
 `src/scene/scenes.ts` sets the poros, the neckties, and the large mustache for each page. After a
 change to the look of a scene, make the still pictures again. This needs Google Chrome:
 

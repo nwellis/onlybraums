@@ -1,15 +1,19 @@
 ---
 // Goes into the "action" slot of SceneHeader.astro. Its script starts the 3D scene in that header.
+interface Props {
+	/** Adds the button for the large mustache. */
+	comb?: boolean;
+}
+
+const { comb = false } = Astro.props;
+// Two buttons must fit next to each other on a small phone.
+const button = ["button", comb && "max-[379px]:px-3 max-[379px]:text-sm"];
 ---
 
-<button
-	type="button"
-	data-pet
-	hidden
-	class="button absolute inset-x-0 bottom-5 mx-auto w-fit whitespace-nowrap"
->
-	Pet the poros
-</button>
+<div class="absolute inset-x-0 bottom-5 mx-auto flex w-fit gap-2 whitespace-nowrap sm:gap-3">
+	<button type="button" data-pet hidden class:list={button}>Pet the poros</button>
+	{comb && <button type="button" data-comb hidden class:list={button}>Comb the mustache</button>}
+</div>
 
 <script>
 	import "../scripts/hero";

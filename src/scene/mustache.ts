@@ -1,14 +1,20 @@
 import {
   BufferGeometry,
   CatmullRomCurve3,
+  DataTexture,
+  DataUtils,
   DoubleSide,
   Float32BufferAttribute,
   Group,
+  HalfFloatType,
+  LinearFilter,
   Mesh,
   MeshStandardMaterial,
   ShaderMaterial,
   Vector3,
+  Vector4,
 } from "three";
+import { type Area, COLUMNS, CombField, ROWS } from "./comb-field";
 import type { Random } from "./random";
 import { SHADING_END, SHADING_HEAD, lightUniforms } from "./shading";
 
@@ -70,6 +76,63 @@ function makeSlices(): Slice[] {
 
 const slices = makeSlices();
 const sliceAt = (t: number) => slices[Math.max(0, Math.min(STEPS, Math.round(t * STEPS)))];
+
+/** The middle of the hair at the front. */
+export function frontAt(side: number, t: number) {
+  const { center, radius } = sliceAt(t);
+  return new Vector3(center.x * side, center.y, center.z + radius * 0.82);
+}
+
+// The nearest slice to a point, and the distance from the outline. Inside, the distance is below 0.
+function findSlice(x: number, y: number) {
+  let nearest = slices[0];
+  let outside = Infinity;
+  for (const slice of slices) {
+    const distance = Math.hypot(Math.abs(x) - slice.center.x, y - slice.center.y) - slice.radius;
+    if (distance < outside) [nearest, outside] = [slice, distance];
+  }
+  return { nearest, outside };
+}
+
+/** The highest z of the hair near this point. */
+export function topOfHair(x: number, y: number) {
+  const { center, radius } = findSlice(x, y).nearest;
+  return center.z + radius * 0.82;
+}
+
+/** The comb grid covers the mustache and the loose strands around it. */
+export function createCombField() {
+  const LOOSE = 0.12;
+  const right = Math.max(...slices.map(({ center, radius }) => center.x + radius)) + LOOSE;
+  const bottom = Math.min(...slices.map(({ center, radius }) => center.y - radius)) - LOOSE;
+  const top = Math.max(...slices.map(({ center, radius }) => center.y + radius)) + LOOSE;
+  return new CombField({ left: -right, right, bottom, top }, (x, y) => findSlice(x, y).outside < 0);
+}
+
+/** Red and green: the bend. Blue: the neatness. Alpha: the distance from the outline. */
+export function createCombTexture(field: CombField) {
+  // WebGL2 always filters half floats. Full floats need an extension.
+  const data = new Uint16Array(COLUMNS * ROWS * 4);
+  for (let i = 0; i < COLUMNS * ROWS; i++) {
+    const { x, y } = field.center(i);
+    data[i * 4 + 3] = DataUtils.toHalfFloat(findSlice(x, y).outside);
+  }
+  const texture = new DataTexture(data, COLUMNS, ROWS, undefined, HalfFloatType);
+  texture.minFilter = texture.magFilter = LinearFilter;
+  texture.needsUpdate = true;
+
+  return {
+    texture,
+    update() {
+      for (let i = 0; i < COLUMNS * ROWS; i++) {
+        data[i * 4] = DataUtils.toHalfFloat(field.bendX[i]);
+        data[i * 4 + 1] = DataUtils.toHalfFloat(field.bendY[i]);
+        data[i * 4 + 2] = DataUtils.toHalfFloat(field.neat[i]);
+      }
+      texture.needsUpdate = true;
+    },
+  };
+}
 
 export interface StrandOptions {
   /** The number of strands on each side. */
@@ -196,10 +259,21 @@ export function createCore() {
 export const createCoreMaterial = () =>
   new MeshStandardMaterial({ color: "#1c0d07", roughness: 0.9, envMapIntensity: 0.3 });
 
-export const createHairMaterial = (scale: number) =>
+/** With a comb texture and the area of its grid, the hair can bend. */
+export const createHairMaterial = (scale: number, comb?: { texture: DataTexture; area: Area }) =>
   new ShaderMaterial({
     side: DoubleSide,
-    uniforms: { ...lightUniforms(), uScale: { value: scale } },
+    defines: comb ? { COMB: "" } : {},
+    uniforms: {
+      ...lightUniforms(),
+      uScale: { value: scale },
+      ...(comb && {
+        uComb: { value: comb.texture },
+        uCombArea: {
+          value: new Vector4(comb.area.left, comb.area.bottom, comb.area.right, comb.area.top),
+        },
+      }),
+    },
     vertexShader: /* glsl */ `
 attribute vec3 aDirection;
 attribute vec4 aDetail;
@@ -207,9 +281,43 @@ uniform float uScale;
 varying vec3 vWorld, vStrand, vNormal, vDetail;
 varying float vEdge;
 
+#ifdef COMB
+uniform sampler2D uComb;
+uniform vec4 uCombArea; // left, bottom, right, top
+varying float vNeat;
+
+vec4 readComb(vec3 rest) {
+  return texture(uComb, (rest.xy - uCombArea.xy) / (uCombArea.zw - uCombArea.xy));
+}
+
+// The roots stay in place and the tips move most.
+vec3 bendHair(vec3 rest, vec4 comb, float along) {
+  vec2 bend = comb.xy * along * (1.6 - .6 * along);
+  // Neat hair stays inside the outline. The slope of the distance points to the outside.
+  vec2 cell = (uCombArea.zw - uCombArea.xy) / vec2(textureSize(uComb, 0));
+  vec2 slope = vec2(
+    readComb(rest + vec3(cell.x, 0., 0.)).w - comb.w,
+    readComb(rest + vec3(0., cell.y, 0.)).w - comb.w) / cell;
+  vec2 pull = slope * max(comb.w + .02, 0.) * comb.z * min(along * 8., 1.);
+  // Hair that moves to the middle goes over the other hair, not into the core.
+  float rise = max(-dot(bend, normal.xy), 0.) * smoothstep(-.3, .1, normal.z);
+  return rest + vec3(bend - pull, rise);
+}
+#endif
+
 void main() {
-  vec4 world = modelMatrix * vec4(position, 1.);
-  vStrand = normalize(mat3(modelMatrix) * aDirection);
+  vec3 place = position, direction = aDirection;
+#ifdef COMB
+  vec4 comb = readComb(position);
+  vNeat = comb.z;
+  if (comb.x != 0. || comb.y != 0. || comb.z != 0.) {
+    place = bendHair(position, comb, aDetail.y);
+    vec3 next = position + aDirection * .5;
+    direction = 2. * (bendHair(next, readComb(next), aDetail.y) - place);
+  }
+#endif
+  vec4 world = modelMatrix * vec4(place, 1.);
+  vStrand = normalize(mat3(modelMatrix) * direction);
   vNormal = normalize(mat3(modelMatrix) * normal);
   vec3 view = normalize(cameraPosition - world.xyz);
   vec3 sideways = normalize(cross(vStrand, view) + 1e-5);
@@ -224,14 +332,21 @@ void main() {
 ${SHADING_HEAD}
 varying vec3 vStrand, vNormal, vDetail;
 varying float vEdge;
+#ifdef COMB
+varying float vNeat;
+#endif
 
 void main() {
+  float neat = 0.;
+#ifdef COMB
+  neat = vNeat;
+#endif
   vec3 view = normalize(cameraPosition - vWorld);
   vec3 strand = normalize(vStrand);
   vec3 normal = normalize(vNormal);
   float along = vDetail.x, tint = vDetail.y, depth = vDetail.z;
-  vec3 strand1 = normalize(strand + normal * (-.16 + (tint - .5) * .22));
-  vec3 strand2 = normalize(strand + normal * (.14 + (tint - .5) * .3));
+  vec3 strand1 = normalize(strand + normal * (-.16 + (tint - .5) * .22 * (1. - neat * .75)));
+  vec3 strand2 = normalize(strand + normal * (.14 + (tint - .5) * .3 * (1. - neat * .75)));
 
   vec3 base = mix(vec3(.018, .008, .0045), vec3(.075, .032, .015), tint * tint * .8 + along * .25);
   float volume = smoothstep(-.55, .9, dot(normal, uKey));
@@ -239,8 +354,8 @@ void main() {
   float hidden = mix(.22, 1., smoothstep(.45, 1., depth)) * mix(.72, 1., smoothstep(-.9, .5, normal.y));
 
   vec3 color = base * (.42 + 2.5 * volume * light);
-  color += vec3(1., .86, .72) * strandShine(strand1, uKey, view, 150.) * .20 * volume;
-  color += vec3(.62, .27, .11) * strandShine(strand2, uKey, view, 34.) * .30 * volume * (.5 + tint);
+  color += vec3(1., .86, .72) * strandShine(strand1, uKey, view, 150.) * .20 * volume * (1. + neat * 1.2);
+  color += vec3(.62, .27, .11) * strandShine(strand2, uKey, view, 34.) * .30 * volume * (.5 + tint) * (1. + neat * .7);
   float outline = pow(1. - max(dot(normal, view), 0.), 2.);
   color += vec3(.75, .24, .62) * strandShine(strand2, uRim, view, 26.) * outline * .32;
   color *= hidden * (1. - .18 * abs(vEdge));
