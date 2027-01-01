@@ -1,4 +1,4 @@
-// Makes the still pictures of each scene from the real 3D scene: npm run scene-pictures
+// Makes the still pictures of each scene from the real 3D scene: pnpm scene-pictures
 // It needs Google Chrome on this computer.
 import { mkdir, stat } from "node:fs/promises";
 import { dev } from "astro";

@@ -1,4 +1,4 @@
-// Makes the card pictures from the large originals: npm run pictures
+// Makes the card pictures from the large originals: pnpm pictures
 import { mkdir, stat } from "node:fs/promises";
 import sharp from "sharp";
 

@@ -1,12 +1,12 @@
 # onlybraums.com
 
-Static site built with Astro, Tailwind, and MDX. Use Node 24.
+Static site built with Astro, Tailwind, and MDX. Use Node 24 and pnpm.
 
 ## Run
 
 ```sh
-npm ci
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 Open <http://localhost:4321>.
@@ -14,7 +14,7 @@ Open <http://localhost:4321>.
 ## Build
 
 ```sh
-npm run build
+pnpm build
 ```
 
 The output is in `dist/`. The large source images in `ogbraums/` are not published.
@@ -28,7 +28,7 @@ The card pictures come from the originals in `ogbraums/`. For a new picture, add
 size of its white frame to `scripts/make-braum-pictures.ts`, and then run:
 
 ```sh
-npm run pictures
+pnpm pictures
 ```
 
 ## Blog
@@ -51,13 +51,13 @@ page has only a still picture.
 change to the look of a scene, make the still pictures again. This needs Google Chrome:
 
 ```sh
-npm run scene-pictures
+pnpm scene-pictures
 ```
 
 ## Test
 
 ```sh
-npm test
+pnpm test
 ```
 
 ## Deploy
@@ -76,6 +76,6 @@ The workflow needs two repository secrets:
 To upload a preview from your computer without changing the deployed site:
 
 ```sh
-npm run build
-npx wrangler versions upload
+pnpm build
+pnpm dlx wrangler versions upload
 ```

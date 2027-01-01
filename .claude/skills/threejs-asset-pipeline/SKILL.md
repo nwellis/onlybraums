@@ -12,9 +12,9 @@ Targets three.js r188. Examples use WebGLRenderer; the WebGPU and TSL section us
 Compress on the command line, then load the result. Run `inspect` before and after to see what the pass saved:
 
 ```bash
-npx @gltf-transform/cli inspect model.glb
-npx @gltf-transform/cli optimize model.glb model.opt.glb --compress draco --texture-compress webp --texture-size 2048
-npx @gltf-transform/cli inspect model.opt.glb
+pnpm dlx @gltf-transform/cli inspect model.glb
+pnpm dlx @gltf-transform/cli optimize model.glb model.opt.glb --compress draco --texture-compress webp --texture-size 2048
+pnpm dlx @gltf-transform/cli inspect model.opt.glb
 ```
 
 Draco output needs a DRACOLoader attached; WebP textures decode in the browser:
@@ -86,12 +86,12 @@ Two different problems: KTX2 (Basis Universal) stays compressed in GPU memory wh
 
 ```bash
 # KTX2: ETC1S for color (smaller, lossier), UASTC for normal maps (larger, cleaner)
-npx @gltf-transform/cli etc1s model.glb model.opt.glb --quality 128
-npx @gltf-transform/cli uastc model.glb model.opt.glb --level 4
+pnpm dlx @gltf-transform/cli etc1s model.glb model.opt.glb --quality 128
+pnpm dlx @gltf-transform/cli uastc model.glb model.opt.glb --level 4
 # Download size: WebP or AVIF, quality 1-100
-npx @gltf-transform/cli webp model.glb model.opt.glb --quality 80
+pnpm dlx @gltf-transform/cli webp model.glb model.opt.glb --quality 80
 # Cap dimensions of PNG or JPEG textures; never enlarges them
-npx @gltf-transform/cli resize model.glb model.opt.glb --width 1024 --height 1024
+pnpm dlx @gltf-transform/cli resize model.glb model.opt.glb --width 1024 --height 1024
 ```
 
 KTX2 output — `etc1s`, `uastc` or `optimize --texture-compress ktx2` — shells out to the `ktx` command from KTX-Software (4.4.0 or newer), so install that first; WebP and AVIF are encoded in-process. The single `etc1s` and `uastc` commands convert every texture to one bitstream; the per-slot split (UASTC for normal, occlusion and metallic-roughness, ETC1S for the rest) is what `optimize --texture-compress ktx2` does for you, and `--slots` selects texture roles by name when you need a custom split. Runtime: KTX2 needs KTX2Loader with `detectSupport`; WebP and AVIF decode in the browser.
@@ -153,7 +153,7 @@ await io.write("model.opt.glb", document);
 `gltfjsx` turns a model into a React Three Fiber component — declarative JSX you can edit, instead of a loaded black box:
 
 ```bash
-npx gltfjsx model.glb --transform
+pnpm dlx gltfjsx model.glb --transform
 ```
 
 This writes `Model.jsx` (a component for @react-three/fiber; `--types` for a .tsx) and, because of `--transform`, also rewrites the asset: `model-transformed.glb` gets palette materials, joined meshes, welded and pruned geometry, Draco compression, and textures re-encoded as WebP, capped at `--resolution` (1024 by default) — normal maps are re-encoded as JPEG, capped at 2048 px or `--resolution`, whichever is larger — and the generated component loads that file. Add `--simplify` with `--ratio` and `--error` for simplification. The component side (Canvas, Suspense, useGLTF) is the threejs-react-three-fiber skill.
@@ -164,9 +164,9 @@ The loaders and addons above are identical under WebGPURenderer, which renders t
 
 ## Common Mistakes
 
-- `npx @gltf-transform/cli optimize model.glb out.glb --compress ktx2` → `npx @gltf-transform/cli optimize model.glb out.glb --compress draco --texture-compress ktx2`: texture codecs belong to `--texture-compress`; `--compress` takes draco, meshopt or quantize.
+- `pnpm dlx @gltf-transform/cli optimize model.glb out.glb --compress ktx2` → `pnpm dlx @gltf-transform/cli optimize model.glb out.glb --compress draco --texture-compress ktx2`: texture codecs belong to `--texture-compress`; `--compress` takes draco, meshopt or quantize.
 - `dracoLoader.setDecoderConfig({ type: "js" })` → `new DRACOLoader()`: setDecoderConfig is deprecated in r185; without it DRACOLoader uses the WASM decoder wherever WebAssembly exists.
-- `npx @gltf-transform/cli dequantize model.glb out.glb` → `npx @gltf-transform/cli quantize model.glb out.glb`: GLTFLoader reads KHR_mesh_quantization attributes with no runtime setup, so dequantize only when your own code needs float vertex data in model units: quantized attributes hold normalized integers, and quantized positions are scaled back by their node's transform.
+- `pnpm dlx @gltf-transform/cli dequantize model.glb out.glb` → `pnpm dlx @gltf-transform/cli quantize model.glb out.glb`: GLTFLoader reads KHR_mesh_quantization attributes with no runtime setup, so dequantize only when your own code needs float vertex data in model units: quantized attributes hold normalized integers, and quantized positions are scaled back by their node's transform.
 
 ## See Also
 

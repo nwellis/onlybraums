@@ -2,6 +2,7 @@
   "name": "",
   "type": "module",
   "version": "0.0.1",
+  "packageManager": "pnpm@10.32.1",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
@@ -25,6 +26,13 @@
     "@types/three": "^0.188.0",
     "playwright-core": "^1.66.1",
     "sharp": "^0.32.5",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp"
+    ]
   }
 }
