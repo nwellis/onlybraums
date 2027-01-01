@@ -5,6 +5,8 @@ import { loadScene, readVisitor } from "../scene/support";
 
 const hero = document.querySelector<HTMLElement>("[data-hero]");
 const button = hero?.querySelector<HTMLButtonElement>("[data-pet]");
+const combButton = hero?.querySelector<HTMLButtonElement>("[data-comb]");
+const praise = hero?.querySelector<HTMLElement>("[data-praise]");
 
 // Runs after the first paint, when the browser has time.
 function afterFirstPaint(run: () => void) {
@@ -17,8 +19,13 @@ function afterFirstPaint(run: () => void) {
 async function start(hero: HTMLElement, button: HTMLButtonElement) {
   let scene: PoroScene | null = null;
 
+  const showPraise = (magnificent: boolean) => {
+    if (praise) praise.textContent = magnificent ? praise.dataset.praise! : "";
+  };
   const showStillPicture = () => {
     button.hidden = true;
+    if (combButton) combButton.hidden = true;
+    showPraise(false);
     scene?.stop();
     scene = null;
   };
@@ -27,17 +34,27 @@ async function start(hero: HTMLElement, button: HTMLButtonElement) {
     const { createScene } = await import("../scene");
     const wide = matchMedia(hero.dataset.wide!);
     const name = hero.dataset.hero as SceneName;
-    return createScene({ name, host: hero, wide, onLost: showStillPicture });
+    return createScene({
+      name,
+      host: hero,
+      wide,
+      onLost: showStillPicture,
+      onMagnificent: showPraise,
+    });
   });
   if (!scene) return;
 
   // The scene is ready and has its first frame, so it can cover the still picture.
   const { canvas } = scene;
   canvas.setAttribute("aria-hidden", "true");
-  canvas.className = "absolute inset-0 cursor-grab";
+  canvas.className = "absolute inset-0 cursor-grab select-none";
   hero.querySelector("picture")!.after(canvas);
   button.addEventListener("click", () => scene?.petPoros());
   button.hidden = false;
+  if (combButton && scene.combMustache) {
+    combButton.addEventListener("click", () => scene?.combMustache?.());
+    combButton.hidden = false;
+  }
   scene.play();
 
   matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", (event) => {
